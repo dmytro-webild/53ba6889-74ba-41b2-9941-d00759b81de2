@@ -6,6 +6,7 @@ import TestimonialSpotlightCarousel from "@/components/sections/testimonial/Test
 import FaqTrayAccordion from "@/components/sections/faq/FaqTrayAccordion";
 import ContactVisitPhotoTray from "@/components/sections/contact/ContactVisitPhotoTray";
 import ScrollToneBackdrop from "@/components/kit/ScrollToneBackdrop";
+import SunsetScrollBackdrop from "@/components/kit/SunsetScrollBackdrop";
 import LoaderChipFillMedia from "@/components/loaders/LoaderChipFillMedia";
 
 export default function HomePage() {
@@ -14,6 +15,7 @@ export default function HomePage() {
       <ScrollToneBackdrop
 
       />
+      <SunsetScrollBackdrop />
 
       <LoaderChipFillMedia
         label="Boston Cleaning Services INC"
@@ -162,6 +164,7 @@ export default function HomePage() {
 
       <div id="gallery-tilt-cards" data-webild-section="GalleryTiltCards" data-webild-section-id="GalleryTiltCards-1" data-section="gallery-tilt-cards">
         <GalleryTiltCards
+          className="bg-transparent"
           linkLabel="Request an estimate"
           title="What comes with every visit"
           items={[
@@ -227,6 +230,7 @@ export default function HomePage() {
 
       <div id="customers" data-webild-section="TestimonialSpotlightCarousel" data-webild-section-id="TestimonialSpotlightCarousel-1" data-section="customers">
         <TestimonialSpotlightCarousel
+          className="bg-transparent"
           tag="Reviews"
           title="What Somerville neighbors say"
           items={[

@@ -148,6 +148,70 @@
   animation: marquee-vertical-reverse 40s linear infinite;
 }
 
+@keyframes silk-drift {
+  0%, 100% {
+    transform: translate3d(-2%, 0%, 0) scaleY(1);
+  }
+  50% {
+    transform: translate3d(2.5%, -3%, 0) scaleY(1.06);
+  }
+}
+
+@keyframes silk-drift-reverse {
+  0%, 100% {
+    transform: translate3d(2%, 0%, 0) scaleY(1.04);
+  }
+  50% {
+    transform: translate3d(-2.5%, 3%, 0) scaleY(0.96);
+  }
+}
+
+.animate-silk-drift {
+  animation: silk-drift 18s ease-in-out infinite;
+}
+
+.animate-silk-drift-reverse {
+  animation: silk-drift-reverse 22s ease-in-out infinite;
+}
+
+.silk-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.silk-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.28) 44%,
+    rgba(255, 224, 194, 0.16) 52%,
+    transparent 74%
+  );
+  transform: translateX(-115%);
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.silk-sheen:hover::after,
+.group:hover .silk-sheen::after {
+  transform: translateX(115%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-silk-drift,
+  .animate-silk-drift-reverse {
+    animation: none;
+  }
+
+  .silk-sheen::after {
+    display: none;
+  }
+}
+
 @layer components {
   .btn-primary.btn-primary:where([class^="size-"], [class*=" size-"]),
   .btn-secondary.btn-secondary:where([class^="size-"], [class*=" size-"]) {

@@ -6,6 +6,7 @@ import { useImageReady } from "@/components/kit/kitMotion";
 import MakroCounter from "@/components/kit/MakroCounter";
 import MakroTitle from "@/components/kit/MakroTitle";
 import Media, { MotionMedia } from "@/components/kit/Media";
+import FluidPanel from "@/components/kit/FluidPanel";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -62,8 +63,11 @@ const FeaturesBentoWidgets = ({ ariaLabel, tag, title, description, items, backg
   const wash = backgroundImageSrc ?? items.find((item) => item.imageSrc)?.imageSrc;
 
   return (
-    <section aria-label={ariaLabel ?? title} className={cn("relative bg-background py-[calc(var(--section-space)/2)] text-foreground", className)}>
+    <section aria-label={ariaLabel ?? title} className={cn("relative bg-transparent py-[calc(var(--section-space)/2)] text-foreground", className)}>
       <div className={cn("relative isolate mx-[var(--panel-inset)] overflow-hidden rounded-[var(--radius-card)] bg-deep py-[var(--section-space)]", wash ? "text-white" : "text-deep-foreground")}>
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-3 overflow-hidden">
+        <FluidPanel seed={1.2} speed={0.75} lift={-0.06} followPointer className="size-full" />
+      </div>
       {wash && (
         <>
           <Media
@@ -73,9 +77,9 @@ const FeaturesBentoWidgets = ({ ariaLabel, tag, title, description, items, backg
             loading="lazy"
             decoding="async"
             data-wash=""
-            className="pointer-events-none absolute inset-0 -z-2 size-full scale-[1.4] object-cover blur-[56px] saturate-[0.6]"
+            className="pointer-events-none absolute inset-0 -z-2 size-full scale-[1.4] object-cover opacity-35 blur-[56px] saturate-[0.6]"
           />
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-1 bg-linear-to-b from-black/60 via-black/40 to-black/65" />
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-1 bg-linear-to-b from-black/55 via-black/30 to-black/60" />
         </>
       )}
       <div className="mx-auto mb-[clamp(2.5rem,5vw,4rem)] flex w-[var(--container)] flex-col items-center text-center">
