@@ -93,7 +93,7 @@ const GalleryTiltCards = ({ tag, title, description, items, linkLabel = "Read ca
             {items.map((work, index) => {
               const body = (go: boolean) => (
                 <>
-                  <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-image)]">
+                  <div className="silk-sheen relative aspect-[4/3] overflow-hidden rounded-[var(--radius-image)]">
                     <MotionMedia
                       src={work.imageSrc}
                       alt={work.imageAlt ?? ""}
@@ -131,7 +131,7 @@ const GalleryTiltCards = ({ tag, title, description, items, linkLabel = "Read ca
                         {body(go)}
                       </a>
                     ) : (
-                      <div className="flex w-full flex-col rounded-[var(--radius-card)] bg-card p-2 text-card-foreground">{body(go)}</div>
+                      <div className="group flex w-full flex-col rounded-[var(--radius-card)] bg-card p-2 text-card-foreground">{body(go)}</div>
                     )
                   }
                 </WorkLi>

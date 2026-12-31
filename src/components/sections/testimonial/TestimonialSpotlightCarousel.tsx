@@ -8,6 +8,7 @@ import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import MakroTitle from "@/components/kit/MakroTitle";
 import Media from "@/components/kit/Media";
+import FluidPanel from "@/components/kit/FluidPanel";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -77,6 +78,9 @@ const TestimonialSpotlightCarousel = ({ tag, title, description, items, backgrou
   return (
     <section ref={sectionRef} aria-label={ariaLabel ?? title} className={cn("relative bg-background py-[calc(var(--section-space)/2)]", className)}>
       <div className="relative isolate mx-[var(--panel-inset)] overflow-hidden rounded-[var(--radius-card)] bg-deep py-[var(--section-space)] text-white">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-3 overflow-hidden">
+          <FluidPanel seed={2.4} speed={0.65} lift={-0.08} followPointer className="size-full" />
+        </div>
         {wash && (
           <>
             <Media
@@ -86,9 +90,9 @@ const TestimonialSpotlightCarousel = ({ tag, title, description, items, backgrou
               loading="lazy"
               decoding="async"
               data-wash=""
-              className="pointer-events-none absolute inset-0 -z-2 size-full scale-[1.4] object-cover blur-[56px] saturate-[0.6]"
+              className="pointer-events-none absolute inset-0 -z-2 size-full scale-[1.4] object-cover opacity-35 blur-[56px] saturate-[0.6]"
             />
-            <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-1 bg-linear-to-b from-black/60 via-black/40 to-black/65" />
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-1 bg-linear-to-b from-black/55 via-black/30 to-black/60" />
           </>
         )}
         <div className="mx-auto flex w-[var(--container)] flex-col items-center">
